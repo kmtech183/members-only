@@ -1,0 +1,16 @@
+<div class="form-container">
+    <h1>🔐 Join the Secret Club</h1>
+    <p>Enter the secret passcode to become a member and see who wrote each message.</p>
+    
+    <% if (error) { %>
+        <div class="alert alert-error"><p><%= error %></p></div>
+    <% } %>
+    
+    <form action="/user/join-club" method="POST" class="code-form">
+        <div class="form-group">
+            <label for="secretCode">Secret Passcode</label>
+            <input type="password" id="secretCode" name="secretCode" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Become Member</button>
+    </form>
+</div>

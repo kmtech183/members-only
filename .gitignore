@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+database/
+database/populatedb.js
+database/schema.sql
+
+# environment variables
+.env
+
+# logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# build / temp
+dist/
+build/
+.tmp/
+
+# VS Code (optional)
+.vscode/

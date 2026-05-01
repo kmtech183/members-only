@@ -1,0 +1,26 @@
+<div class="form-container">
+    <h1>✍️ Create New Message</h1>
+    
+    <% if (errors) { %>
+        <div class="alert alert-error">
+            <% errors.forEach(error => { %>
+                <p><%= error.msg %></p>
+            <% }) %>
+        </div>
+    <% } %>
+    
+    <form action="/messages/new" method="POST" class="message-form">
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" value="<%= formData.title || '' %>" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="text">Message</label>
+            <textarea id="text" name="text" rows="6" required><%= formData.text || '' %></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Publish Message</button>
+        <a href="/" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

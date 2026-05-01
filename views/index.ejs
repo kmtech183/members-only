@@ -1,0 +1,63 @@
+<div class="hero">
+    <h1>Welcome to the Secret Clubhouse</h1>
+    <p>Members share anonymous stories. Join to reveal the authors!</p>
+    
+    <% if (isLoggedIn && !currentUser.is_member) { %>
+        <div class="membership-prompt">
+            <p>⭐ You're logged in but a member yet!</p>
+            <a href="/user/join-club" class="btn btn-secondary">Join the Club →</a>
+        </div>
+    <% } %>
+    
+    <% if (isLoggedIn && currentUser.is_member && !currentUser.is_admin) { %>
+        <div class="admin-prompt">
+            <p>👑 Want special admin powers?</p>
+            <a href="/user/make-admin" class="btn btn-secondary">Become Admin →</a>
+        </div>
+    <% } %>
+</div>
+
+<div class="messages-container">
+    <h2>Latest Messages</h2>
+    
+    <% if (messages && messages.length > 0) { %>
+        <% messages.forEach(message => { %>
+            <div class="message-card">
+                <h3><%= message.title %></h3>
+                <p class="message-text"><%= message.text %></p>
+                
+                <div class="message-meta">
+                    <% if (showAuthor || (currentUser && currentUser.is_member)) { %>
+                        <span class="message-author">
+                            👤 By: <%= message.first_name %> <%= message.last_name %>
+                        </span>
+                        <span class="message-date">
+                            📅 <%= message.created_at.toLocaleDateString() %>
+                        </span>
+                    <% } else { %>
+                        <span class="message-author">🕵️ Anonymous</span>
+                        <span class="message-date">⭐ Member-only content</span>
+                    <% } %>
+                    
+                    <% if (currentUser && currentUser.is_admin) { %>
+                        <form action="/messages/delete/<%= message.id %>" method="POST" class="delete-form">
+                            <button type="submit" class="btn-delete" onclick="return confirm('Delete this message?')">🗑️ Delete</button>
+                        </form>
+                    <% } %>
+                </div>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p class="no-messages">No messages yet. Be the first to post!</p>
+    <% } %>
+</div>
+
+<% if (!isLoggedIn) { %>
+    <div class="cta-box">
+        <h3>Want to join the conversation?</h3>
+        <div class="cta-buttons">
+            <a href="/auth/signup" class="btn btn-primary">Sign Up Now</a>
+            <a href="/auth/login" class="btn btn-secondary">Login</a>
+        </div>
+    </div>
+<% } %>

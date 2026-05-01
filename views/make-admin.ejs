@@ -1,0 +1,16 @@
+<div class="form-container">
+    <h1>👑 Become an Admin</h1>
+    <p>Admins can delete any message in the clubhouse.</p>
+    
+    <% if (error) { %>
+        <div class="alert alert-error"><%= error %></div>
+    <% } %>
+    
+    <form action="/user/make-admin" method="POST" class="code-form">
+        <div class="form-group">
+            <label for="adminCode">Admin Passcode</label>
+            <input type="password" id="adminCode" name="adminCode" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Become Admin</button>
+    </form>
+</div>
